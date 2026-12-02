@@ -4,10 +4,13 @@ class GildedRose {
     String AGED_BRIE = "Aged Brie";
     String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    String CONJURED = "Conjured Mana Cake";
 
     int MAX_QUALITY = 50;
     int MIN_QUALITY = 0;
     int QUALITY_STEP = 1;
+    int QUALITY_CAKE_MULT = 2;
+    int QUALITY_CAKE_DECREASE = 4;
     int SELL_IN_STEP = 1;
     int EXPIRATION_DAY = 0;
     int BACKSTAGE_FIRST_LIMIT = 11;
@@ -44,6 +47,10 @@ class GildedRose {
                     if (!isSulfuras(items[i])) {
                         decreaseQuality(items[i]);
                     }
+                    if(isConjured(items[i])){
+                        decreaseQualityByX(items[i], QUALITY_CAKE_MULT);
+                    }
+
                 }
             }
 
@@ -58,6 +65,10 @@ class GildedRose {
                             if (!isSulfuras(items[i])) {
                                 decreaseQuality(items[i]);
                             }
+                            if (isConjured(items[i])) {
+                                decreaseQualityByX(items[i], QUALITY_CAKE_DECREASE);
+                            }
+
                         }
                     } else {
                         resetQuality(items[i]);
@@ -83,12 +94,20 @@ class GildedRose {
         return item.name.equals(SULFURAS);
     }
 
+    private boolean isConjured(Item item) {
+        return item.name.equals(CONJURED);
+    }
+
     private void increaseQuality(Item item) {
         item.quality = item.quality + QUALITY_STEP;
     }
 
     private void decreaseQuality(Item item) {
         item.quality = item.quality - QUALITY_STEP;
+    }
+
+    private void decreaseQualityByX(Item item, int x) {
+        item.quality = item.quality - QUALITY_STEP*x;
     }
 
     private void resetQuality(Item item) {
