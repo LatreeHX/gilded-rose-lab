@@ -9,8 +9,6 @@ class GildedRose {
     int MAX_QUALITY = 50;
     int MIN_QUALITY = 0;
     int QUALITY_STEP = 1;
-    int QUALITY_CAKE_MULT = 2;
-    int QUALITY_CAKE_DECREASE = 4;
     int SELL_IN_STEP = 1;
     int EXPIRATION_DAY = 0;
     int BACKSTAGE_FIRST_LIMIT = 11;
@@ -48,7 +46,7 @@ class GildedRose {
                         decreaseQuality(items[i]);
                     }
                     if(isConjured(items[i])){
-                        decreaseQualityByX(items[i], QUALITY_CAKE_MULT);
+                        decreaseQualityByX(items[i], QUALITY_STEP);
                     }
 
                 }
@@ -66,7 +64,7 @@ class GildedRose {
                                 decreaseQuality(items[i]);
                             }
                             if (isConjured(items[i])) {
-                                decreaseQualityByX(items[i], QUALITY_CAKE_DECREASE);
+                                decreaseQualityByX(items[i], QUALITY_STEP);
                             }
 
                         }
@@ -107,7 +105,9 @@ class GildedRose {
     }
 
     private void decreaseQualityByX(Item item, int x) {
-        item.quality = item.quality - QUALITY_STEP*x;
+        if (item.quality > 0) {
+            item.quality = item.quality - QUALITY_STEP*x;
+        }
     }
 
     private void resetQuality(Item item) {
